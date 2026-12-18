@@ -1,0 +1,26 @@
+name: CI-run-name
+run-name: ${{ github.actor }} is testing out GitHub Actions
+
+env:
+  GITHUB_ACTIONS: 'test'
+
+on:
+  pull_request:
+    types: [opened]
+  workflow_dispatch:
+
+jobs:
+  github-task-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show environment variable
+        run: echo "${{ env.GITHUB_ACTIONS }}"
+
+      - name: Show branch and repository
+        env:
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+        run: echo "Branch $BRANCH_NAME and repository $GITHUB_REPOSITORY"
+
+      - name: Show event
+        run: echo "Job was triggered by event ${{ github.event_name }}"
